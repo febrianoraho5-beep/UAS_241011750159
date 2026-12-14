@@ -1,0 +1,179 @@
+
+<jasperReport
+    xmlns="http://jasperreports.sourceforge.net/jasperreports"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+    name="LaporanTiket"
+    pageWidth="842"
+    pageHeight="595"
+    orientation="Landscape"
+    columnWidth="802"
+    leftMargin="20"
+    rightMargin="20"
+    topMargin="20"
+    bottomMargin="20">
+
+    <queryString>
+        <![CDATA[
+            SELECT id_tiket, kode_tiket, nama_event, kategori_tiket,
+                   jenis_event, tanggal_event, harga, stok, lokasi,
+                   status_event
+            FROM tb_tiket
+            ORDER BY id_tiket
+        ]]>
+    </queryString>
+
+    <field name="id_tiket" class="java.lang.Integer"/>
+    <field name="kode_tiket" class="java.lang.String"/>
+    <field name="nama_event" class="java.lang.String"/>
+    <field name="kategori_tiket" class="java.lang.String"/>
+    <field name="jenis_event" class="java.lang.String"/>
+    <field name="tanggal_event" class="java.sql.Date"/>
+    <field name="harga" class="java.math.BigDecimal"/>
+    <field name="stok" class="java.lang.Integer"/>
+    <field name="lokasi" class="java.lang.String"/>
+    <field name="status_event" class="java.lang.String"/>
+
+    <title>
+        <band height="45">
+            <staticText>
+                <reportElement x="0" y="5" width="802" height="30"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN DATA TIKET EVENT & WAHANA WISATA]]></text>
+            </staticText>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="26">
+            <staticText>
+                <reportElement x="0" y="0" width="35" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="35" y="0" width="65" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Kode]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="100" y="0" width="125" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Nama Event]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="225" y="0" width="65" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Kategori]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="290" y="0" width="65" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Jenis]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="355" y="0" width="75" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Tanggal]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="430" y="0" width="75" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Harga]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="505" y="0" width="40" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Stok]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="545" y="0" width="120" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Lokasi]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="665" y="0" width="137" height="26" backcolor="#D9EAF7" mode="Opaque"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="24">
+            <textField>
+                <reportElement x="0" y="0" width="35" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{id_tiket}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="35" y="0" width="65" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement verticalAlignment="Middle" />
+                <textFieldExpression><![CDATA[$F{kode_tiket}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="100" y="0" width="125" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement verticalAlignment="Middle" />
+                <textFieldExpression><![CDATA[$F{nama_event}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="225" y="0" width="65" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{kategori_tiket}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="290" y="0" width="65" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{jenis_event}]]></textFieldExpression>
+            </textField>
+            <textField pattern="dd-MM-yyyy">
+                <reportElement x="355" y="0" width="75" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{tanggal_event}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0">
+                <reportElement x="430" y="0" width="75" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Right" verticalAlignment="Middle" />
+                <textFieldExpression><![CDATA[$F{harga}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="505" y="0" width="40" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="545" y="0" width="120" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement verticalAlignment="Middle" />
+                <textFieldExpression><![CDATA[$F{lokasi}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="665" y="0" width="137" height="24"/>
+                <box><pen lineWidth="0.7" lineColor="#000000"/></box>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{status_event}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+</jasperReport>
